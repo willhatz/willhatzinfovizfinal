@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NBA Player Value vs Salary</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- D3 v7, same as the labs -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>NBA Player Value vs Salary</h1>
+    <p class="subtitle">
+      Which NBA players produce the most for what they are paid?
+      Stats: 2025-26 season · Salary: 2026-27 contract year (Basketball-Reference)
+    </p>
+  </header>
+
+  <!-- ===== CONTROLS (filters / view changes) ===== -->
+  <section id="controls">
+    <label>Value metric
+      <select id="metric-select">
+        <option value="VORP">VORP</option>
+        <option value="WS">Win Shares</option>
+        <option value="BPM">Box Plus/Minus</option>
+        <option value="PER">PER</option>
+      </select>
+    </label>
+
+    <label>Position
+      <select id="position-select">
+        <option value="All">All</option>
+        <option value="PG">PG</option>
+        <option value="SG">SG</option>
+        <option value="SF">SF</option>
+        <option value="PF">PF</option>
+        <option value="C">C</option>
+      </select>
+    </label>
+
+    <label>Team
+      <select id="team-select">
+        <option value="All">All</option>
+        <!-- filled in from data in main.js -->
+      </select>
+    </label>
+
+    <label>Min. minutes played: <span id="minutes-label">500</span>
+      <input type="range" id="minutes-slider" min="0" max="2500" step="50" value="500">
+    </label>
+
+    <label>Player search
+      <input type="text" id="player-search" placeholder="e.g. Jokic">
+    </label>
+
+    <button id="reset-button" type="button">Reset all</button>
+  </section>
+
+  <!-- ===== MAIN VIEWS ===== -->
+  <main>
+    <!-- View 1: salary vs. production scatterplot -->
+    <section id="scatter-view" class="panel">
+      <h2>Production vs. Salary</h2>
+      <p class="how-to">
+        <strong>How to read:</strong> each circle is a player. The dashed line is the
+        league's <em>fair price</em>, the production a typical player at that salary gives.
+        Players <span class="pos">above the line</span> produce more than they cost (bargains);
+        players <span class="neg">below it</span> produce less (overpaid). Hover for numbers,
+        click for details, click a legend position to filter.
+      </p>
+      <svg id="scatter"></svg>
+      <p id="view-summary" class="muted"></p>
+    </section>
+
+    <!-- View 2: ranked "best value" bar chart -->
+    <section id="bar-view" class="panel">
+      <h2 id="bar-title">Best Value Contracts</h2>
+      <div id="sort-toggle">
+        <button data-sort="best" class="active">Best value</button>
+        <button data-sort="worst">Worst value</button>
+      </div>
+      <p class="how-to">Bar length = how far above (or below) the fair-price line a player is.
+        Labels show that gap and the 2026-27 salary.</p>
+      <svg id="bars"></svg>
+    </section>
+
+    <!-- Details on demand: shown when a player is clicked -->
+    <aside id="details" class="panel">
+      <h2>Player Details</h2>
+      <div id="details-body"></div>
+    </aside>
+  </main>
+
+  <!-- Hover tooltip -->
+  <div id="tooltip" class="hidden"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
